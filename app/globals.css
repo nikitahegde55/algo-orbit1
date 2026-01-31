@@ -1,26 +1,182 @@
 @import "tailwindcss";
 
+/* 1. THEME VARIABLES */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --navy-dark: #0b1120; /* Deep Shaded Blue background */
+  --navy-slate: #0f172a; /* Professional Navy Slate */
+  --royal-blue: #2563eb; /* Primary Brand Blue */
+  --accent-cyan: #38bdf8; /* Tech-focused Cyan */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-orbit-navy: var(--navy-slate);
+  --color-orbit-blue: var(--royal-blue);
+  --color-background: #ffffff;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* 2. BASE STYLES */
+body {
+  overflow-x: hidden;
+  color: var(--navy-slate);
+  background-color: white;
+  /* Keeps heavy fonts smooth on high-res displays */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* 3. ENGITECH HERO DIAGONAL CUT */
+.hero-cut {
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 0% 100%);
+}
+
+/* 4. TECH MESH GRID PATTERN */
+.bg-tech-mesh {
+  background-image: radial-gradient(
+    rgba(37, 99, 235, 0.15) 1.2px,
+    transparent 1.2px
+  );
+  background-size: 30px 30px;
+}
+
+/* 5. INFINITE SCROLL ANIMATION (Logos & Journey) */
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-infinite-scroll {
+  display: flex;
+  width: max-content; /* Critical: Allows track to exceed screen width without wrapping */
+  animation: scroll 35s linear infinite;
+}
+
+.animate-infinite-scroll:hover {
+  animation-play-state: paused;
+}
+
+/* 6. FLOATING ANIMATION (Partners Section) */
+@keyframes floating {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float {
+  animation: floating 3s ease-in-out infinite;
+}
+
+.float-delayed {
+  animation-delay: 1.5s;
+}
+
+/* 7. GLITCH ANIMATION (Stay Updated Section) */
+@keyframes glitch {
+  0% {
+    text-shadow:
+      2px 0 #ff00c1,
+      -2px 0 #00fff9;
+  }
+  25% {
+    text-shadow:
+      -2px 0 #ff00c1,
+      2px 0 #00fff9;
+  }
+  50% {
+    text-shadow:
+      2px -2px #ff00c1,
+      -2px 2px #00fff9;
+  }
+  75% {
+    text-shadow:
+      -2px 2px #ff00c1,
+      2px -2px #00fff9;
+  }
+  100% {
+    text-shadow:
+      2px 0 #ff00c1,
+      -2px 0 #00fff9;
+  }
+}
+
+.animate-glitch {
+  animation: glitch 1s infinite linear alternate-reverse;
+}
+
+/* 8. NEON PULSE ANIMATION (Subscribe Button) */
+@keyframes neon-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 15px rgba(56, 189, 248, 0.6),
+      0 0 30px rgba(56, 189, 248, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 0 25px rgba(56, 189, 248, 0.9),
+      0 0 50px rgba(56, 189, 248, 0.5);
+  }
+}
+
+.animate-neon {
+  animation: neon-pulse 2s infinite ease-in-out;
+}
+
+/* 9. FLOWING GRADIENT BACKGROUND */
+@keyframes gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.bg-animated-gradient {
+  background: linear-gradient(-45deg, #0b1120, #1e3a8a, #2563eb, #0f172a);
+  background-size: 400% 400%;
+  animation: gradient-flow 15s ease infinite;
+}
+
+/* 10. GLASSMORPHISM & CARD HOVERS */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 3rem;
+}
+
+.cresta-card {
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cresta-card:hover {
+  @apply -translate-y-4 border-blue-600 shadow-2xl shadow-blue-900/10;
+}
+
+/* 11. MOBILE OVERFLOW FIXES */
+.container {
+  max-width: 100%; /* Prevents horizontal scroll on small screens */
+}
+
+@media (max-width: 640px) {
+  .animate-infinite-scroll {
+    animation-duration: 25s; /* Slightly faster loop feels better on shorter mobile tracks */
+  }
 }
